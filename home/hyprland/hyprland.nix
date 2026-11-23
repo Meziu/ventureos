@@ -307,6 +307,13 @@ in
             (lib.generators.mkLuaInline "hl.dsp.window.move({direction = \"down\"})")
           ];
         }
+        # Meme LinkedIn Shortcut (like Win11)
+        {
+          _args = [
+            "SUPER + SHIFT + CTRL + ALT + L"
+            (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("xdg-open https://www.linkedin.com")'')
+          ];
+        }
 
         # SpecialKeys Binds
         {

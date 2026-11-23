@@ -134,6 +134,13 @@
           language_servers = ["json-language-server" "!package-version-server" "..."];
         };
       };
+      lsp = {
+        rust-analyzer = {
+          binary = {
+            path_lookup = true;
+          };
+        };
+      };
     };
   };
 
