@@ -10,6 +10,7 @@
       heroic
       itch
       srb2
+      olympus
     ];
   };
 }
