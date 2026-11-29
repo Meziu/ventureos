@@ -20,6 +20,8 @@ in
 
       custom-r-studio
 
+      bun
+
       # Utilities
       perf
       graphviz
