@@ -62,7 +62,25 @@ in
 
     programs.hermes-agent.enable = true;
     services.hermes-agent = {
-      settings.model.default = "nvidia/nemotron-3-ultra-550b-a55b:free";
+      enable = true;
+      settings = {
+        model.default = "nvidia/nemotron-3-ultra-550b-a55b:free";
+
+        platform_toolsets.cli = [
+          "file"
+          "terminal"
+          "memory"
+          "skills"
+          "todo"
+          "session_search"
+          "context_engine"
+        ];
+
+        agent.disabled_toolsets = [
+          "browser" "computer_use" "cronjob" "delegation"
+          "image_gen" "tts" "vision" "video" "video_gen"
+        ];
+      };
     };
   };
 }
