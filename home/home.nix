@@ -32,6 +32,5 @@ in
     EDITOR = "vim";
   };
 
-  home.enableNixpkgsReleaseCheck = false;
   home.stateVersion = "${config.ventureos.stateVersion}";
 }

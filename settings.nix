@@ -12,5 +12,5 @@
     dev.enable = true;
   };
 
-  ventureos.stateVersion = "26.05";
+  ventureos.stateVersion = "26.11";
 }
