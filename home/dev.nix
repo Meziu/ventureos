@@ -1,45 +1,68 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   custom-r-studio = pkgs.rstudioWrapper.override {
-    packages = with pkgs.rPackages; [ scatterplot3d corrplot ggplot2 dplyr xts cv leaps glmnet ];
+    packages = with pkgs.rPackages; [
+      scatterplot3d
+      corrplot
+      ggplot2
+      dplyr
+      xts
+      cv
+      leaps
+      glmnet
+    ];
   };
 in
 {
   config = lib.mkIf config.ventureos.bundles.dev.enable {
     home.packages =
-    (with pkgs; [
-      nil
-      nixfmt
-      rustup
-      pkg-config
-      gcc
-      swi-prolog
-      haskellPackages.ghc
-      haskellPackages.cabal-install
+      (with pkgs; [
+        nil
+        nixfmt
+        rustup
+        pkg-config
+        gcc
+        swi-prolog
+        haskellPackages.ghc
+        haskellPackages.cabal-install
 
-      custom-r-studio
+        custom-r-studio
 
-      bun
+        bun
+        ffmpeg
+        nodejs
+        pnpm
+        ripgrep
 
-      # Utilities
-      perf
-      graphviz
-    ])
-    ++ (with pkgs.python314Packages; [
-      python
-      numpy
-      matplotlib
-      pillow
-      scikit-learn
-      scipy
-      torch
-    ]);
+        # Utilities
+        perf
+        graphviz
+      ])
+      ++ (with pkgs.python314Packages; [
+        python
+        numpy
+        matplotlib
+        pillow
+        scikit-learn
+        scipy
+        torch
+      ]);
 
     home.sessionVariables.JAVA_TOOL_OPTIONS = lib.concatStringsSep " " [
       "-Dawt.useSystemAAFontSettings=on"
       "-Dswing.aatext=true"
       "-Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel"
     ];
+
+    programs.hermes-agent.enable = true;
+    services.hermes-agent = {
+      settings.model.default = "nvidia/nemotron-3-ultra-550b-a55b:free";
+    };
   };
 }
