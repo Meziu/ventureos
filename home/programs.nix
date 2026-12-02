@@ -6,6 +6,12 @@
     ./games.nix
   ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      obsidian = prev.obsidian.override { electron = final.electron_43; };
+    })
+  ];
+
   home.packages = with pkgs; [
     networkmanagerapplet
     kdePackages.kate
