@@ -51,7 +51,10 @@
   ];
 
   programs.bash.enable = true;
-
+  programs.starship = {
+    enable = true;
+    settings.add_newline = false;
+  };
   programs.kitty = {
     enable = true;
     settings = {
@@ -60,6 +63,7 @@
       remember_window_size = false;
     };
   };
+
   programs.discord.enable = true;
 
   programs.zed-editor = {
