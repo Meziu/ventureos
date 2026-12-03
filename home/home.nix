@@ -16,6 +16,9 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
+  home.backupFileExtension = "backup";
+  home.overwriteBackup = true;
+
   home.username = "${config.ventureos.user.name}";
   home.homeDirectory = "/home/${config.home.username}";
 
