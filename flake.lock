@@ -80,11 +80,11 @@
     "ventureshell": {
       "flake": false,
       "locked": {
-        "lastModified": 1795550981,
-        "narHash": "sha256-N5XODbzvcy7X8wBYM/EBRfTEk/qXbkNE2ghvg77UrmM=",
+        "lastModified": 1797185683,
+        "narHash": "sha256-5YFhTVdPl6/2/IyvnXN8Rf0oGjOGhsML+xq2Eq51ok4=",
         "owner": "Meziu",
         "repo": "ventureshell",
-        "rev": "90d1982184e09ed7ffb8bc796ae3275bef920d79",
+        "rev": "6e41ce3f8f5887161f0a49aab15f8863f680f286",
         "type": "github"
       },
       "original": {

@@ -41,6 +41,7 @@ in
         # Utilities
         perf
         graphviz
+        pest-ide-tools
       ])
       ++ (with pkgs.python314Packages; [
         python

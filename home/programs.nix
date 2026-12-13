@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -80,6 +80,7 @@
       "qml"
       "haskell"
       "prolog"
+      "pest"
     ];
 
     userSettings = {
@@ -151,6 +152,8 @@
             path_lookup = true;
           };
         };
+
+        pest.binary.path = lib.getExe pkgs.pest-ide-tools;
       };
     };
   };
