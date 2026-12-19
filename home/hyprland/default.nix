@@ -38,7 +38,6 @@
 
   #services.playerctld.enable = true;
   services.pipewire.wireplumber.enable = true;
-  services.network-manager-applet.enable = true;
 
   /*
   services.kanshi = {
